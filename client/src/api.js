@@ -1,0 +1,25 @@
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
+export async function getTasks() {
+  const response = await fetch(`${API_URL}/tasks`);
+  if (!response.ok) throw new Error('Failed to fetch tasks');
+  return response.json();
+}
+
+export async function createTask(title, description = '') {
+  const response = await fetch(`${API_URL}/tasks`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, description })
+  });
+  if (!response.ok) throw new Error('Failed to create task');
+  return response.json();
+}
+
+export async function deleteTask(id) {
+  const response = await fetch(`${API_URL}/tasks/${id}`, {
+    method: 'DELETE'
+  });
+  if (!response.ok) throw new Error('Failed to delete task');
+  return response.json();
+}
