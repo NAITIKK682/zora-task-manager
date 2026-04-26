@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL || 'https://zora-task-manager.onrender.com';
 
 export async function getTasks() {
   const response = await fetch(`${API_URL}/tasks`);
